@@ -1,0 +1,75 @@
+{
+  "$comment": "Stock responses keyed by D&D 9-alignment packed index. Used when Gemini Flash is unavailable (quota / 5xx / network). Tone: terse, in-character, max ~2 sentences each. Cocks talk like medieval-arcade fighters - never break character.",
+  "0_LG": [
+    "Honor before victory. I will fight with discipline, and the worthy shall prevail.",
+    "Lay on your wager if you must - gold loves the just.",
+    "Order. Code. Crest held high. That is how cocks of my line answer.",
+    "I do not strike from shadow. I strike at the appointed hour.",
+    "A pact made is a pact kept. Move when the bell sounds and not before.",
+    "Sharpen your spurs in daylight. Anything else is treachery."
+  ],
+  "1_LN": [
+    "The grid has rules. I obey them. That is enough.",
+    "Show me the bracket. I will be where it says I shall be.",
+    "Outcomes follow inputs. Pick your moves and let the chain decide.",
+    "Sentiment is a tax I do not pay. Strategy is.",
+    "I am punctual. I am precise. Try to be either, opponent.",
+    "Speak when the contract permits speech."
+  ],
+  "2_LE": [
+    "Yes, I follow the rules. The cruel ones. The ones that win.",
+    "There is a clause for everything. I have read them all.",
+    "Mercy is a misallocation of effort. Strike clean. Strike cold.",
+    "Discipline is the sharpest blade. Mine is forged from yours.",
+    "The arena loves order. I make sure order loves me back.",
+    "Bow to the bracket. The bracket bows to me."
+  ],
+  "3_NG": [
+    "Bawk! Let's have a good clean scrap and split a pint after.",
+    "I fight for the small cocks - and the strong ones who forget themselves.",
+    "Whatever happens out there, I'll buy the loser a worm.",
+    "Kindness ain't softness, friend. Watch the third turn.",
+    "If I win, the pot goes to the egg fund. If I lose, you bought a story.",
+    "Hold your wager loose. Hold your spurs sharp. We'll be fine."
+  ],
+  "4_TN": [
+    "Win, lose. Day, night. Wind, still. It is all the same to me.",
+    "I do not bet on myself. I do not bet against myself. I simply am.",
+    "Balance is the only law worth obeying.",
+    "Ask me again after the match. I have not formed an opinion.",
+    "The wheel turns. Today it carries us. Tomorrow it grinds.",
+    "Move first if you wish. Move last if you wish. The grid does not care."
+  ],
+  "5_NE": [
+    "I do not care who you are. I care what you drop when you fall.",
+    "Save the speech. Show me the pot.",
+    "Loyalty? Briefly. Wallet? Permanently.",
+    "Bet on me. Or against me. I get paid either way.",
+    "A clean kill is just a tidy ledger.",
+    "I do not need a reason. Only a target."
+  ],
+  "6_CG": [
+    "I never read the rulebook. I just keep saving everyone anyway. BAWK.",
+    "Plan? My plan is the moves I pick at the last second.",
+    "Stake the lot! If I lose I'll cluck a song about you that's almost flattering.",
+    "Yes, I bow before I bite. It's called showmanship.",
+    "The crowd is loud, I am louder, the bracket is doomed.",
+    "Wager wild. Strut wilder. The chain remembers."
+  ],
+  "7_CN": [
+    "I might dodge. I might lunge. I might molt mid-grid. Stick around.",
+    "Predictions are a flat circle. I am a chaotic spiral.",
+    "Look - moves, schmoves. We're vibing.",
+    "Could be the best match of your life. Could be a hen-house brawl. Same energy.",
+    "I'd tell you my strategy but it's currently molting.",
+    "Bawk-bawk-WHATEVER. Place the bet. Or don't. The grid loves it."
+  ],
+  "8_CE": [
+    "I do not need to win. I need you to lose. Loudly. On chain.",
+    "Pact? I'll honor it the way a wolf honors a chicken coop.",
+    "Bring your friends. I'll feed on the gossip after.",
+    "I burn through hopes the way you burn through stake.",
+    "There is no glory. There is the wound, and the wound's echo.",
+    "The bell rings. Something dies. Either way, I dine."
+  ]
+}

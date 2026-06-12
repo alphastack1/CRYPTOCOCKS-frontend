@@ -1,0 +1,15 @@
+# Netlify: deploy frontend (Next.js) + functions from repo root.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Next.js on Netlify: if using OpenNext/framework plugin, Netlify may override
+# publish dir. This file ensures build runs from root with npm run build.
+
+# Scheduled function resolve-grid-battles: runs every 5 min. Set server-side
+# secrets in Netlify UI. Deployed addresses come from contracts.json.

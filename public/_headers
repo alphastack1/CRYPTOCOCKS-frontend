@@ -1,0 +1,18 @@
+# Netlify custom headers — ensure COEP/COOP for SharedArrayBuffer (Zama FHE WASM)
+# IMPORTANT: Exclude /api/og from COEP/COOP so X/Twitter crawlers can fetch the OG image
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+# OG image route — allow cross-origin for social media crawlers
+/api/og
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, s-maxage=3600
+
+# WASM files: correct MIME type + long cache
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

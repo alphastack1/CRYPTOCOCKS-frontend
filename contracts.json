@@ -1,0 +1,36 @@
+{
+  "_note": "Single source of truth for deployed CryptoCocks contract addresses. Frontend reads this directly (no env vars needed). Netlify Functions read this too. Update this file after contract deployments.",
+  "active": 5003,
+  "5003": {
+    "network": "Mantle Sepolia",
+    "explorer": "https://sepolia.mantlescan.xyz",
+    "rpc": "https://rpc.sepolia.mantle.xyz",
+    "deployedAt": "2026-05-13",
+    "deploymentNotes": "5 MNT economy (5 locked + 0.05 fee = 5.05 mint min). Full validate passed end-to-end across 47 assertions.",
+    "addresses": {
+      "treasury": "0x24A2B1be443aE8D48a3137d5EcC711325958335E",
+      "traits":   "0xc75A5c1243A53da671047C8eb48B0734960BD876",
+      "metadata": "0x1e28027866cc8a3bb4fD0a74FD9EA35222964498",
+      "nft":      "0x2Ef7863D5D4704dB4AaE58ba54e8061948c7feFC",
+      "arena":    "0x5669c50e721C359ADbb5A20bC2e8A3aA0288e34e",
+      "betting":  "0xcceeC12F676ADc118c1FA938D82B2343B54dF4Bc",
+      "care":     "0xCfD10b07D46d4E91BfBA65BE1Ae77c7dA6140247"
+    }
+  },
+  "5000": {
+    "network": "Mantle Mainnet",
+    "explorer": "https://mantlescan.xyz",
+    "rpc": "https://rpc.mantle.xyz",
+    "deployedAt": null,
+    "deploymentNotes": "Not deployed yet.",
+    "addresses": {
+      "treasury": null,
+      "traits": null,
+      "metadata": null,
+      "nft": null,
+      "arena": null,
+      "betting": null,
+      "care": null
+    }
+  }
+}

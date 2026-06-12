@@ -1,0 +1,1247 @@
+@import "tailwindcss";
+
+/* SNES / Street Fighter–style: retro fighter game overhaul */
+:root {
+  /* Backgrounds: Dark stone/arcade feel */
+  --bg-dark: #1a1a1a;
+  --bg-medium: #2d2d2d;
+  --bg-light: #404040;
+  --bg-panel: #262626;
+  
+  /* Accents: Violent reds and champion golds */
+  --accent-red: #ff3e3e;
+  --accent-red-dark: #b30000;
+  --accent-gold: #ffcc00;
+  --accent-gold-dark: #b38f00;
+  --accent-blue: #00a2ff;
+  
+  /* Text: High contrast arcade style */
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+  
+  /* Sunburst: Fire/Arcade vibe */
+  --sunburst-from: #4d1a1a;
+  --sunburst-to: #1a1a1a;
+  
+  --background: var(--bg-dark);
+  --foreground: var(--text-primary);
+  
+  /* SNES Font */
+  --font-snes: var(--font-snes);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-snes: var(--font-snes);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-snes), "Courier New", monospace;
+  min-height: 100vh;
+  letter-spacing: -0.05em;
+  image-rendering: pixelated;
+}
+
+/* Subtle fire/arcade background for main sections */
+.sunburst-bg {
+  background: radial-gradient(
+    ellipse 120% 80% at 50% -20%,
+    var(--sunburst-from) 0%,
+    var(--sunburst-to) 60%
+  );
+}
+
+/* Chunky blocky panel style */
+.panel-retro {
+  background: var(--bg-panel);
+  border: 4px solid var(--text-primary);
+  box-shadow: 
+    8px 8px 0px 0px rgba(0, 0, 0, 0.5),
+    inset 4px 4px 0px 0px rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+/* Beveled SNES panel */
+.panel-bevel {
+  background: linear-gradient(180deg, #2b2b2b 0%, #1b1b1b 100%);
+  border: 4px solid #0a0a0a;
+  box-shadow:
+    inset 0 0 0 2px #3a3a3a,
+    6px 6px 0 0 #000;
+  position: relative;
+}
+
+/* Inset inner panel for stats */
+.panel-inset {
+  background: #0a0a0a;
+  border: 2px solid #3a3a3a;
+  box-shadow:
+    inset 0 0 0 2px #111,
+    inset 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.chip-status {
+  border: 2px solid #000;
+  padding: 2px 6px;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Retro Arcade Button */
+.btn-retro {
+  background: var(--accent-red);
+  border: 4px solid #000;
+  color: #fff;
+  padding: 12px 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px 0px #000;
+  transition: all 0.1s;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-retro:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000, 0 0 20px rgba(255, 62, 62, 0.4);
+}
+.btn-retro-gold:hover {
+  box-shadow: 2px 2px 0px 0px #000, 0 0 20px rgba(255, 204, 0, 0.4);
+}
+
+.btn-retro:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #000;
+}
+
+.btn-retro-gold {
+  background: var(--accent-gold);
+  color: #000;
+}
+
+/* Arcade Header Text */
+.header-arcade {
+  text-shadow: 4px 4px 0px var(--accent-red-dark);
+  font-size: 2.5rem;
+  line-height: 1;
+  -webkit-text-stroke: 2px #000;
+}
+
+/* Pixel Border */
+.border-pixel {
+  border: 4px solid #000;
+  box-shadow: 
+    0 -4px 0 -2px #fff,
+    0 4px 0 -2px #fff,
+    -4px 0 0 -2px #fff,
+    4px 0 0 -2px #fff;
+}
+
+/* Health-bar style progress or stats */
+.bar-retro {
+  height: 20px;
+  background: #000;
+  border: 2px solid #fff;
+  padding: 2px;
+}
+
+.bar-fill-red { background: var(--accent-red); }
+.bar-fill-gold { background: var(--accent-gold); }
+.bar-fill-blue { background: var(--accent-blue); }
+
+/* Scanline Effect Overlay -- toned down (was 0.1 / 0.02 / 0.01 / 0.02) so
+   detail stays readable across pages, especially small text. */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.04) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.008),
+    rgba(0, 255, 0, 0.004),
+    rgba(0, 0, 255, 0.008)
+  );
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Animation for flickering text */
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+.animate-flicker {
+  animation: flicker 0.1s infinite;
+}
+
+/* Hide scrollbar on nav (mobile) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Home: retro-futuristic background vibes (LOST IN SPACE / Nokia-style) */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes stars-drift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4vh); }
+}
+@keyframes scroll-grid-move {
+  0% { transform: perspective(140px) rotateX(65deg) translateY(0); }
+  100% { transform: perspective(140px) rotateX(65deg) translateY(80px); }
+}
+@keyframes title-glow {
+  0%, 100% { text-shadow: 4px 4px 0 var(--accent-red-dark), 0 0 20px rgba(255, 204, 0, 0.3); }
+  50% { text-shadow: 4px 4px 0 var(--accent-red-dark), 0 0 28px rgba(255, 204, 0, 0.5); }
+}
+@keyframes orbit-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.hero-float {
+  animation: hero-float 3s ease-in-out infinite;
+}
+@keyframes scanline-drift {
+  0%, 100% { background-position: 0 0, 0 0; }
+  50% { background-position: 0 2px, 1px 0; }
+}
+.stars-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  animation: stars-drift 12s ease-in-out infinite;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 1px;
+  animation: twinkle 2s ease-in-out infinite;
+}
+.star:nth-child(odd) { animation-delay: 0s; }
+.star:nth-child(3n) { animation-delay: 0.5s; }
+.star:nth-child(5n) { animation-delay: 1s; }
+.star:nth-child(7n) { animation-delay: 1.5s; }
+.scroll-grid-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 240px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.scroll-grid-bg::before {
+  content: "";
+  position: absolute;
+  bottom: -120px;
+  left: -10%;
+  right: -10%;
+  height: 400px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 24px,
+    rgba(255, 204, 0, 0.12) 24px,
+    rgba(255, 204, 0, 0.12) 25px
+  ), repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 40px,
+    rgba(255, 62, 62, 0.08) 40px,
+    rgba(255, 62, 62, 0.08) 41px
+  );
+  background-size: 100% 80px;
+  transform: perspective(160px) rotateX(62deg);
+  transform-origin: center bottom;
+  animation: scroll-grid-move 5s linear infinite;
+}
+.title-glow {
+  animation: title-glow 2.5s ease-in-out infinite;
+}
+/* Optional: very subtle scanline movement (CRT feel) - applied only on home via class */
+.scanlines-animate {
+  animation: scanline-drift 4s ease-in-out infinite;
+}
+
+/* Home accents inspired by reference GIFs */
+.review-badge {
+  background: #0b0b0b;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  padding: 6px 8px;
+  text-align: center;
+}
+.snes-banner {
+  background: linear-gradient(90deg, #2a2a2a, #121212);
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--text-secondary);
+}
+.hud-strip {
+  background: #0a0a0a;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  padding: 6px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+}
+.horizon-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 62, 62, 0.5), transparent);
+  box-shadow: 0 0 10px rgba(255, 62, 62, 0.4);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.horizon-mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 130px;
+  height: 70px;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, 0.9) 60%, rgba(10, 10, 10, 1) 100%);
+  clip-path: polygon(0 60%, 10% 40%, 20% 65%, 30% 35%, 40% 70%, 50% 30%, 60% 65%, 70% 40%, 80% 70%, 90% 45%, 100% 60%, 100% 100%, 0 100%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.pixel-rain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 200px;
+  height: 90px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 16px,
+    rgba(255, 255, 255, 0.08) 16px,
+    rgba(255, 255, 255, 0.08) 18px
+  ), repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 12px,
+    rgba(255, 255, 255, 0.06) 12px,
+    rgba(255, 255, 255, 0.06) 14px
+  );
+  animation: stars-drift 8s linear infinite;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Orbit ring around hero */
+.orbit-ring {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  border: 2px solid rgba(255, 204, 0, 0.25);
+  border-radius: 50%;
+  animation: orbit-spin 16s linear infinite;
+  pointer-events: none;
+}
+.orbit-ring::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 204, 0, 0.6);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(255, 204, 0, 0.6);
+}
+.floaty {
+  animation: floaty 3s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FIGHTING GAME ENERGY - Street Fighter character select,
+   VS screens, and battle HUD utilities
+   ═══════════════════════════════════════════════════════ */
+
+/* VS impact flash */
+@keyframes vs-pulse {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+  50% { transform: scale(1.08); text-shadow: 0 0 40px rgba(255,255,255,0.6), 0 0 80px rgba(255,204,0,0.3); }
+}
+.vs-impact {
+  animation: vs-pulse 1.5s ease-in-out infinite;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+}
+
+/* Battle state border glow */
+@keyframes border-glow-red {
+  0%, 100% { box-shadow: 8px 8px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 15px rgba(255,62,62,0.3); }
+  50% { box-shadow: 8px 8px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 30px rgba(255,62,62,0.5); }
+}
+@keyframes border-glow-gold {
+  0%, 100% { box-shadow: 8px 8px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 15px rgba(255,204,0,0.2); }
+  50% { box-shadow: 8px 8px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 30px rgba(255,204,0,0.4); }
+}
+@keyframes border-glow-blue {
+  0%, 100% { box-shadow: 8px 8px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 15px rgba(0,162,255,0.2); }
+  50% { box-shadow: 8px 8px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 30px rgba(0,162,255,0.4); }
+}
+.battle-glow-live { animation: border-glow-red 2s ease-in-out infinite; border-color: var(--accent-red) !important; }
+.battle-glow-preparing { animation: border-glow-gold 2s ease-in-out infinite; border-color: var(--accent-gold) !important; }
+.battle-glow-open { animation: border-glow-blue 2s ease-in-out infinite; border-color: var(--accent-blue) !important; }
+
+/* Health bar animation */
+@keyframes health-fill {
+  from { width: 0; }
+}
+.bar-animated {
+  animation: health-fill 1s ease-out;
+}
+
+/* Fighter entry slide */
+@keyframes slide-in-left {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.fighter-enter-left { animation: slide-in-left 0.4s ease-out; }
+.fighter-enter-right { animation: slide-in-right 0.4s ease-out; }
+
+/* Rank medal colors */
+.rank-gold { color: var(--accent-gold); text-shadow: 0 0 8px rgba(255,204,0,0.5); }
+.rank-silver { color: #c0c0c0; text-shadow: 0 0 8px rgba(192,192,192,0.4); }
+.rank-bronze { color: #cd7f32; text-shadow: 0 0 8px rgba(205,127,50,0.4); }
+
+/* Stage floor gradient (for VS screens and battle detail) */
+.stage-floor {
+  background: linear-gradient(180deg, transparent 0%, rgba(255,62,62,0.05) 60%, rgba(255,62,62,0.15) 100%);
+}
+
+/* KO flash */
+@keyframes ko-flash {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.ko-text {
+  animation: ko-flash 0.5s ease-out;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+}
+
+/* Shake animation for impacts */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+.shake { animation: shake 0.3s ease-in-out; }
+
+/* Next step prompt arrow bounce */
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+.next-step-arrow {
+  animation: arrow-bounce 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Mobile hamburger menu */
+@keyframes menu-slide-down {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.menu-dropdown {
+  animation: menu-slide-down 0.2s ease-out;
+}
+
+/* Diagonal stripe pattern for empty/waiting states */
+.stripe-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,0.03) 8px,
+    rgba(255,255,255,0.03) 16px
+  );
+}
+
+/* Corner decoration for panels (SF character select style) */
+.corner-deco::before,
+.corner-deco::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--accent-gold);
+  pointer-events: none;
+}
+.corner-deco::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+.corner-deco::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LANDING PAGE - Scroll reveal, glitch, glow, CRT effects
+   ═══════════════════════════════════════════════════════ */
+
+/* Neon flicker effect for hero heading - authentic neon sign */
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 20px rgba(255,204,0,0.6), 0 0 60px rgba(255,204,0,0.3), 4px 4px 0 var(--accent-red-dark);
+  }
+  20%, 24%, 55% {
+    text-shadow: 4px 4px 0 var(--accent-red-dark);
+  }
+}
+.glitch-text {
+  animation: neon-flicker 4s ease-in-out infinite;
+}
+
+/* Pulsing glow for CTA buttons */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 4px 4px 0 #000, 0 0 10px rgba(255,204,0,0.2); }
+  50% { box-shadow: 4px 4px 0 #000, 0 0 25px rgba(255,204,0,0.5), 0 0 50px rgba(255,204,0,0.2); }
+}
+.btn-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Classic arcade blink for PRESS START */
+@keyframes blink-arcade {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.blink-arcade {
+  animation: blink-arcade 1s step-end infinite;
+}
+
+/* CRT scanline sweep overlay */
+@keyframes scanline-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scanline-overlay::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  /* toned down from 0.04 -- visible but not distracting */
+  background: rgba(255,255,255,0.015);
+  animation: scanline-sweep 12s linear infinite;
+  pointer-events: none;
+}
+
+/* Hero gradient - animated multi-color */
+@keyframes hero-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    #1a0a0a 0%,
+    #1a1a1a 25%,
+    #0a0a1a 50%,
+    #1a0a0a 75%,
+    #1a1a1a 100%
+  );
+  background-size: 400% 400%;
+  animation: hero-gradient-shift 12s ease-in-out infinite;
+}
+
+/* Text glow effect */
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(255,204,0,0.4), 0 0 30px rgba(255,204,0,0.2), 4px 4px 0 var(--accent-red-dark);
+}
+.text-glow-white {
+  text-shadow: 0 0 15px rgba(255,255,255,0.3), 0 0 40px rgba(255,255,255,0.1);
+}
+
+/* Card hover lift for battle cards */
+.card-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 12px 0 0 rgba(0,0,0,0.5), inset 4px 4px 0 0 rgba(255,255,255,0.1), 0 0 20px rgba(255,204,0,0.15);
+}
+
+/* Stat counter glow */
+.stat-counter {
+  text-shadow: 0 0 8px rgba(255,204,0,0.3);
+}
+
+/* Separator line with arcade vibes */
+.separator-arcade {
+  height: 4px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-gold) 20%, var(--accent-red) 50%, var(--accent-gold) 80%, transparent 100%);
+  border: none;
+  opacity: 0.5;
+}
+
+/* Section divider with dot pattern */
+.section-dots {
+  background-image: radial-gradient(circle, rgba(255,204,0,0.15) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Community section CTA pulse */
+@keyframes community-pulse {
+  0%, 100% { border-color: var(--accent-gold); box-shadow: 0 0 10px rgba(255,204,0,0.1); }
+  50% { border-color: var(--accent-red); box-shadow: 0 0 20px rgba(255,62,62,0.2); }
+}
+.community-cta {
+  animation: community-pulse 3s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BATTLE VIEWER - pixel sprite animations
+   ═══════════════════════════════════════════════════════ */
+
+/* Screen shake on collision impact */
+@keyframes battle-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-4px, 2px); }
+  20% { transform: translate(3px, -3px); }
+  30% { transform: translate(-3px, 1px); }
+  40% { transform: translate(4px, -2px); }
+  50% { transform: translate(-2px, 3px); }
+  60% { transform: translate(3px, -1px); }
+  70% { transform: translate(-1px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  90% { transform: translate(-1px, 1px); }
+}
+.animate-battle-shake {
+  animation: battle-shake 0.4s ease-in-out;
+}
+
+/* Impact blood splash fade out */
+@keyframes impact-fade {
+  0% { opacity: 0; transform: scale(0.6); }
+  20% { opacity: 1; transform: scale(1.2); }
+  60% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+.animate-impact-fade {
+  animation: impact-fade 0.8s ease-out forwards;
+}
+
+/* Coin flip animation for no-collision outcomes */
+@keyframes coin-spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(1800deg); }
+}
+.coin-flip-container {
+  perspective: 200px;
+  width: 40px;
+  height: 40px;
+}
+.coin-flip {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: coin-spin 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.coin-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid var(--accent-gold);
+  backface-visibility: hidden;
+}
+.coin-front {
+  background: linear-gradient(135deg, #2a2000, #1a1500);
+}
+.coin-back {
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+  transform: rotateY(180deg);
+}
+
+/* ─── Coin Flip Overlay (full-grid, large coin) ─── */
+.coinflip-overlay-coin {
+  width: 80px;
+  height: 80px;
+  perspective: 400px;
+}
+@media (min-width: 640px) {
+  .coinflip-overlay-coin {
+    width: 96px;
+    height: 96px;
+  }
+}
+.coinflip-overlay-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: coinflip3d 2s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.coinflip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 4px solid var(--accent-gold);
+  backface-visibility: hidden;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+}
+.coinflip-front {
+  background: linear-gradient(135deg, #2a2000, #1a1500);
+}
+.coinflip-back {
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+  transform: rotateY(180deg);
+}
+@keyframes coinflip3d {
+  0% { transform: rotateY(0deg) scale(0.8); }
+  20% { transform: rotateY(720deg) scale(1); }
+  100% { transform: rotateY(1800deg) scale(1); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+/* Cinematic intro/KO overlay */
+@keyframes cinematic-in {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-cinematic-in {
+  animation: cinematic-in 1.5s ease-in-out forwards;
+}
+
+/* KO stamp slam - scales in with impact */
+@keyframes ko-slam {
+  0% { opacity: 0; transform: scale(2.5) rotate(-8deg); }
+  30% { opacity: 1; transform: scale(0.9) rotate(2deg); }
+  50% { transform: scale(1.05) rotate(-1deg); }
+  70% { transform: scale(0.98) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.animate-ko-slam {
+  animation: ko-slam 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Direction arrow flash (quick) */
+@keyframes arrow-flash {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1); }
+}
+.animate-arrow-flash {
+  animation: arrow-flash 0.35s ease-out forwards;
+}
+
+/* Direction arrow pulse - longer preview, pulses to draw attention */
+@keyframes arrow-pulse {
+  0% { opacity: 0; transform: scale(0.3); }
+  15% { opacity: 1; transform: scale(1.15); }
+  30% { transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+  70% { transform: scale(1); }
+  85% { opacity: 0.9; transform: scale(1.05); }
+  100% { opacity: 0.7; transform: scale(1); }
+}
+.animate-arrow-pulse {
+  animation: arrow-pulse 0.8s ease-out forwards;
+}
+
+/* Page loading bar animation */
+@keyframes loading-bar {
+  0% { width: 0; }
+  20% { width: 40%; }
+  50% { width: 70%; }
+  80% { width: 85%; }
+  100% { width: 95%; }
+}
+.animate-loading-bar {
+  animation: loading-bar 2s ease-out forwards;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO BACKGROUND - Full-bleed arena image (bkawk.fun style)
+   ═══════════════════════════════════════════════════════ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Favor the action center of the source image so mobile portrait crops
+     don't leave dark sky-bands at top/bottom. */
+  object-position: center 35%;
+}
+@media (max-width: 639px) {
+  /* On mobile, scale the image slightly larger so the colorful arena center
+     fills the viewport rather than letterbox-ing into dark zones. */
+  .hero-bg-img {
+    transform: scale(1.15);
+    transform-origin: center 40%;
+  }
+}
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.15) 0%,
+    rgba(10, 10, 10, 0.25) 20%,
+    rgba(10, 10, 10, 0.5) 50%,
+    rgba(10, 10, 10, 0.85) 80%,
+    rgba(10, 10, 10, 1) 100%
+  );
+}
+
+/* ═══════════════════════════════════════════════════════
+   FLOATING ORBS - Ambient color bleed lighting
+   ═══════════════════════════════════════════════════════ */
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(30px, -20px); }
+  66% { transform: translate(-20px, 15px); }
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-orb--red {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-red);
+  top: 5%;
+  left: -5%;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.hero-orb--gold {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-gold);
+  bottom: 15%;
+  right: -3%;
+  animation: orbFloat 10s ease-in-out infinite reverse;
+}
+.hero-orb--blue {
+  width: 250px;
+  height: 250px;
+  background: var(--accent-blue);
+  top: 35%;
+  left: 45%;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════
+   CRT VIGNETTE - Screen edge darkening
+   ═══════════════════════════════════════════════════════ */
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  /* toned down vignette darkening (was 0.4) so corner detail stays readable */
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text,
+  .btn-glow,
+  .blink-arcade,
+  .scanline-overlay::after,
+  .hero-gradient,
+  .community-cta,
+  .card-hover-lift,
+  .stat-counter,
+  .title-glow,
+  .vs-impact,
+  .battle-glow-live,
+  .battle-glow-preparing,
+  .battle-glow-open,
+  .animate-flicker,
+  .animate-battle-shake,
+  .animate-impact-fade,
+  .stars-bg,
+  .orbit-ring,
+  .floaty,
+  .hero-orb {
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE PERFORMANCE - Reduce heavy effects on small screens
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Reduce blur on orbs - blur(80px) is GPU-heavy on mobile */
+  .hero-orb {
+    filter: blur(40px);
+    opacity: 0.1;
+  }
+  .hero-orb--red { width: 200px; height: 200px; }
+  .hero-orb--gold { width: 150px; height: 150px; }
+  .hero-orb--blue { width: 120px; height: 120px; }
+
+  /* Simplify scanlines for performance */
+  .scanlines {
+    background-size: 100% 6px, 4px 100%;
+  }
+
+  /* Disable heavy background animations */
+  .scroll-grid-bg::before {
+    animation: none;
+  }
+  .pixel-rain {
+    display: none;
+  }
+  .horizon-mountains {
+    display: none;
+  }
+
+  /* Simplify hero gradient - remove animation */
+  .hero-gradient {
+    animation: none;
+    background-size: 100% 100%;
+  }
+
+  /* Reduce orbit ring complexity */
+  .orbit-ring {
+    animation: none;
+    opacity: 0.3;
+  }
+
+  /* Disable scanline sweep on mobile */
+  .scanline-overlay::after {
+    animation: none;
+    display: none;
+  }
+
+  /* Reduce backdrop-blur usage - expensive on mobile */
+  .backdrop-blur-sm {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Reduce star twinkle animation complexity */
+  .star {
+    animation-duration: 4s;
+  }
+  .stars-bg {
+    animation: none;
+  }
+
+  /* Disable community CTA pulse */
+  .community-cta {
+    animation: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+  }
+
+  /* Simplify battle card glows */
+  .battle-glow-live,
+  .battle-glow-preparing,
+  .battle-glow-open {
+    animation: none;
+  }
+  .battle-glow-live { box-shadow: 0 0 12px rgba(255, 62, 62, 0.3); }
+  .battle-glow-preparing { box-shadow: 0 0 12px rgba(255, 204, 0, 0.2); }
+  .battle-glow-open { box-shadow: 0 0 12px rgba(0, 162, 255, 0.2); }
+
+  /* Simplify neon flicker to static glow on mobile */
+  .glitch-text {
+    animation: none;
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.4), 4px 4px 0 var(--accent-red-dark);
+  }
+
+  /* VS pulse - static on mobile */
+  .vs-impact {
+    animation: none;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+
+  /* CRT vignette - lighter on mobile */
+  .crt-vignette {
+    background: radial-gradient(ellipse at center, transparent 65%, rgba(0, 0, 0, 0.25) 100%);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   /play stage — wrapper inherits the sunburst warmth + a
+   subtle scanline overlay so the game shell reads as the
+   same product as the landing/club/arena pages. GameShell
+   handles its own responsive layout (mobile column / desktop
+   full-viewport).
+   ═══════════════════════════════════════════════════════ */
+.play-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, var(--sunburst-from) 0%, var(--sunburst-to) 60%),
+    var(--bg-dark);
+  overflow: hidden;
+}
+/* CRT scanline layer scoped to the /play stage. Pinned to viewport so
+   it sits over both the scene canvas AND the floating HUD. Slightly
+   tighter than the global .scanlines so small game text stays crisp. */
+.play-stage::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  background:
+    linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.05) 50%),
+    linear-gradient(90deg, rgba(255,0,0,0.006), rgba(0,255,0,0.003), rgba(0,0,255,0.006));
+  background-size: 100% 3px, 3px 100%;
+  mix-blend-mode: multiply;
+}
+/* Soft vignette inside the play stage so corners settle into the dark
+   and the action centers on the sprite. Beneath the scanline layer. */
+.play-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.4) 100%);
+}
+
+/* ── /play shared building blocks ────────────────────────
+   Slimmer cousins of .panel-bevel / .btn-retro tuned for
+   the dense in-game UI. Use these on scene panels and
+   primary actions so every scene feels like one product. */
+.gs-panel {
+  background: linear-gradient(180deg, #2b2b2b 0%, #181818 100%);
+  border: 3px solid #050505;
+  box-shadow:
+    inset 0 0 0 1px #3a3a3a,
+    4px 4px 0 0 rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+.gs-panel-inset {
+  background: #0a0a0a;
+  border: 2px solid #2a2a2a;
+  box-shadow: inset 0 0 0 1px #111, inset 0 4px 8px rgba(0,0,0,0.5);
+}
+/* Square chunky action button. Black border + hard shadow + press-down. */
+.gs-btn {
+  background: var(--accent-red);
+  border: 3px solid #000;
+  color: #fff;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  box-shadow: 3px 3px 0 0 #000;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.gs-btn:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 0 #000, 0 0 14px rgba(255, 62, 62, 0.35);
+}
+.gs-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 #000;
+}
+.gs-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.gs-btn-gold { background: var(--accent-gold); color: #000; }
+.gs-btn-gold:hover:not(:disabled) {
+  box-shadow: 2px 2px 0 0 #000, 0 0 14px rgba(255, 204, 0, 0.4);
+}
+.gs-btn-ghost {
+  background: #0a0a0a;
+  color: var(--text-primary);
+  border: 3px solid #2a2a2a;
+}
+.gs-btn-ghost:hover:not(:disabled) {
+  background: #161616;
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+.gs-btn-muted {
+  background: #1a1a1a;
+  color: var(--text-muted);
+  border: 3px solid #050505;
+}
+/* Compact retro tile/border for grid cells (Vault tiles, Fighter panels).
+   White outline halo recalls the .border-pixel landing style without the
+   heavy 4px stroke that overwhelms a small tile. */
+.gs-tile-border {
+  border: 3px solid #000;
+  box-shadow:
+    0 -3px 0 -1.5px #fff,
+    0 3px 0 -1.5px #fff,
+    -3px 0 0 -1.5px #fff,
+    3px 0 0 -1.5px #fff;
+}
+/* Scene title chip - the unified header for every scene's content panel.
+   Italic gold with a subtle red-dark text-shadow, echoes .header-arcade
+   but sized for the in-game UI. */
+.gs-scene-title {
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  text-shadow: 2px 2px 0 var(--accent-red-dark);
+  -webkit-text-stroke: 1px #000;
+  paint-order: stroke fill;
+  text-transform: uppercase;
+}
+
+/* ── SNES-themed scrollbars inside /play ────────────────
+   Webkit + Firefox styling so the system scrollbar matches
+   the arcade vibe instead of flashing a generic grey bar
+   over the panel-bevel. Scoped to .play-stage so the rest
+   of the site keeps native scrollbars. */
+.play-stage,
+.play-stage * {
+  scrollbar-color: var(--accent-gold) #0a0a0a;
+  scrollbar-width: thin;
+}
+.play-stage *::-webkit-scrollbar,
+.play-stage::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.play-stage *::-webkit-scrollbar-track,
+.play-stage::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border-left: 2px solid #000;
+}
+.play-stage *::-webkit-scrollbar-thumb,
+.play-stage::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+  border: 2px solid #000;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+.play-stage *::-webkit-scrollbar-thumb:hover,
+.play-stage::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
+}
+.play-stage *::-webkit-scrollbar-corner,
+.play-stage::-webkit-scrollbar-corner {
+  background: #0a0a0a;
+}
+
+/* Shared bottom-dock utility for scene panels (Mint form, Vault info card,
+   Ranks list). On mobile the ActionBar lives outside the scene canvas so
+   12px gap is fine. On desktop the ActionBar floats over the bottom of
+   the viewport at ~150px tall, so docked content needs more clearance. */
+.gs-scene-dock {
+  bottom: 12px;
+}
+.gs-scene-bottom-pad {
+  padding-bottom: 12px;
+}
+/* Complementary top utility: scene CONTENT (lists, grids, hero CTAs) must
+   sit below the floating CockCard on desktop. CockCard ends at ~y=147
+   (top: 72 + height: 75), so 160-180px top clears it with breathing room. */
+.gs-scene-top {
+  top: 56px;
+}
+/* Arena scroll-top: scenes with a tab switcher need an EXTRA ~44px of top
+   inset so the first list row clears the floating tab strip. */
+.gs-arena-scroll-top {
+  top: 92px;
+}
+@media (min-width: 768px) {
+  .gs-scene-dock        { bottom: 160px; }
+  .gs-scene-bottom-pad  { padding-bottom: 160px; }
+  .gs-scene-top         { top: 160px; }
+  .gs-arena-scroll-top  { top: 175px; }
+}
+@media (min-width: 1280px) {
+  .gs-scene-dock        { bottom: 180px; }
+  .gs-scene-bottom-pad  { padding-bottom: 180px; }
+  .gs-scene-top         { top: 180px; }
+  .gs-arena-scroll-top  { top: 195px; }
+}

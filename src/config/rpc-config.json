@@ -1,0 +1,13 @@
+{
+  "_note": "Browser-safe public RPC pools used by src/config/wagmi.ts. Private Hardhat RPC/deploy config lives outside the public repo.",
+  "mantleSepolia": [
+    "https://mantle-sepolia.drpc.org",
+    "https://rpc.sepolia.mantle.xyz"
+  ],
+  "mantle": [
+    "https://rpc.mantle.xyz",
+    "https://mantle.drpc.org",
+    "https://mantle-rpc.publicnode.com",
+    "https://1rpc.io/mantle"
+  ]
+}

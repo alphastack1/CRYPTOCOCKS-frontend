@@ -1,0 +1,35 @@
+{
+  "name": "cryptococks",
+  "version": "1.0.0",
+  "description": "On-chain NFT battle game with commit-reveal and ETH-locked fighters",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "svg-tester": "npx --yes serve temp-stuff/svg-tester -p 3580"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.20",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.563.0",
+    "next": "14.2.18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.4.0",
+    "viem": "^2.45.0",
+    "wagmi": "^3.4.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^5.1.2",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.18",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
